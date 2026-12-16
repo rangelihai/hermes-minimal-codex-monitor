@@ -4,9 +4,9 @@
 
 ![Minimal Codex Monitor for Hermes Desktop](docs/images/banner.png)
 
-[![版本：v1.0.0](https://img.shields.io/badge/version-v1.0.0-0053fd?style=flat-square)](CHANGELOG.md)
-[![License: MIT](https://img.shields.io/badge/license-MIT-168354?style=flat-square)](LICENSE)
-[![Local tests: 15 passed](https://img.shields.io/badge/local_tests-15_passed-0053fd?style=flat-square)](tests/)
+[![版本](https://img.shields.io/github/v/release/rangelihai/hermes-minimal-codex-monitor?style=flat-square&color=0053fd)](https://github.com/rangelihai/hermes-minimal-codex-monitor/releases)
+[![许可证](https://img.shields.io/github/license/rangelihai/hermes-minimal-codex-monitor?style=flat-square&color=168354)](LICENSE)
+[![测试](https://img.shields.io/github/actions/workflow/status/rangelihai/hermes-minimal-codex-monitor/test.yml?branch=main&style=flat-square&label=tests)](https://github.com/rangelihai/hermes-minimal-codex-monitor/actions/workflows/test.yml)
 
 [English](README.md) · **简体中文**
 
@@ -24,22 +24,17 @@
 
 ## 快速安装
 
-先在 Hermes 中登录 `openai-codex`。在 macOS 或 Linux 上，进入**下载并解压后的项目目录**（包含 `plugin.yaml`），检查源码后，在该目录打开终端，运行以下命令复制插件：
+先在 Hermes 中登录 `openai-codex`，然后运行：
 
 ```sh
-dest="${HERMES_HOME:-$HOME/.hermes}/plugins/codex-monitor"
-mkdir -p "$(dirname "$dest")" && test ! -e "$dest" && cp -R . "$dest"
-```
-
-如果目标目录已存在，命令会停止复制。请先检查已有安装。复制成功后，运行以下命令启用插件：
-
-```sh
-hermes plugins enable codex-monitor --no-allow-tool-override
+hermes plugins install rangelihai/hermes-minimal-codex-monitor --enable
 ```
 
 在桌面端打开 **Hermes Market → 已安装 → Codex Monitor**，确认桌面插件已启用。若未显示，请在命令面板重新加载桌面插件或重启应用。远程网关或其他配置也需要启用对应的后端。
 
-点击底栏的 OpenAI 图标。若无法获取额度，在同一配置下运行 `hermes usage --provider openai-codex --json` 排查。停用时，关闭桌面插件并运行 `hermes plugins disable codex-monitor`。
+点击底栏的 OpenAI 图标。若无法获取额度，在同一配置下运行 `hermes usage --provider openai-codex --json` 排查。
+
+更新：`hermes plugins update codex-monitor`。卸载：关闭桌面插件后运行 `hermes plugins remove codex-monitor`。
 
 ## 使用说明
 

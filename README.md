@@ -4,9 +4,9 @@
 
 ![Minimal Codex Monitor for Hermes Desktop](docs/images/banner.png)
 
-[![Version: v1.0.0](https://img.shields.io/badge/version-v1.0.0-0053fd?style=flat-square)](CHANGELOG.md)
-[![License: MIT](https://img.shields.io/badge/license-MIT-168354?style=flat-square)](LICENSE)
-[![Local tests: 15 passed](https://img.shields.io/badge/local_tests-15_passed-0053fd?style=flat-square)](tests/)
+[![Release](https://img.shields.io/github/v/release/rangelihai/hermes-minimal-codex-monitor?style=flat-square&color=0053fd)](https://github.com/rangelihai/hermes-minimal-codex-monitor/releases)
+[![License](https://img.shields.io/github/license/rangelihai/hermes-minimal-codex-monitor?style=flat-square&color=168354)](LICENSE)
+[![Tests](https://img.shields.io/github/actions/workflow/status/rangelihai/hermes-minimal-codex-monitor/test.yml?branch=main&style=flat-square&label=tests)](https://github.com/rangelihai/hermes-minimal-codex-monitor/actions/workflows/test.yml)
 
 **English** · [简体中文](README.zh-CN.md)
 
@@ -24,22 +24,17 @@ The monitor shows the quota for the ChatGPT or Codex Subscription provider conne
 
 ## Quick install
 
-Sign in to `openai-codex` in Hermes. On macOS or Linux, open a terminal in the **downloaded project folder** (the one containing `plugin.yaml`). Review the source, then copy the plugin into the target Hermes home:
+Sign in to `openai-codex` in Hermes, then install the plugin:
 
 ```sh
-dest="${HERMES_HOME:-$HOME/.hermes}/plugins/codex-monitor"
-mkdir -p "$(dirname "$dest")" && test ! -e "$dest" && cp -R . "$dest"
-```
-
-If the destination already exists, the copy stops. Check the existing installation before proceeding. After a successful copy, enable the plugin:
-
-```sh
-hermes plugins enable codex-monitor --no-allow-tool-override
+hermes plugins install rangelihai/hermes-minimal-codex-monitor --enable
 ```
 
 In Desktop, open **Hermes Market → Installed → Codex Monitor** and enable its desktop contribution if off. If missing, reload desktop plugins via the command palette or restart Desktop. A remote gateway or another profile needs its own enabled backend.
 
-Click the OpenAI icon in the status bar. If usage is unavailable, check `hermes usage --provider openai-codex --json` in the same profile. To disable the plugin, turn off its Desktop entry and run `hermes plugins disable codex-monitor`.
+Click the OpenAI icon in the status bar. If usage is unavailable, check `hermes usage --provider openai-codex --json` in the same profile.
+
+To update, run `hermes plugins update codex-monitor`. To remove it, turn off its Desktop entry and run `hermes plugins remove codex-monitor`.
 
 ## How it works
 
