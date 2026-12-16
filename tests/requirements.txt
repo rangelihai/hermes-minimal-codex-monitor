@@ -1,0 +1,9 @@
+# Test-only dependencies for the pinned Hermes host API.
+fastapi==0.133.1
+httpx==0.28.1
+PyYAML==6.0.3
+ruamel.yaml==0.19.1
+openai==2.54.0
+requests==2.32.5
+python-dotenv==1.2.1
+rich==14.2.0
